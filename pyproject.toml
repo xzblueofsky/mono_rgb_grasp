@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mono-rgb-grasp"
+version = "0.1.0"
+description = "Monocular RGB tabletop grasp pipeline with explicit intrinsics/calibration/runtime stages"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+realsense = ["pyrealsense2>=2.56"]
+apriltag = ["pupil-apriltags>=1.0"]
+sam = ["ultralytics>=8.2"]
+kinematics = ["pin>=2.7", "scipy>=1.10"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

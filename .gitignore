@@ -1,0 +1,22 @@
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual env
+.venv/
+venv/
+
+# Local runtime artifacts
+data/
+configs/camera_intrinsics.json
+configs/plane_model.json
+configs/tag_to_base_se2.json

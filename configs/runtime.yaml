@@ -1,0 +1,15 @@
+intrinsics_json: configs/camera_intrinsics.json
+plane_model_json: configs/plane_model.json
+tag_to_base_se2_json: configs/tag_to_base_se2.json
+table_z_m: 0.03
+
+segmentation:
+  backend: hsv_range
+  lower_hsv: [35, 60, 60]
+  upper_hsv: [90, 255, 255]
+  # backend=mask_file 时使用
+  mask_path: data/input_mask.png
+  # backend=fastsam 时使用
+  weights: FastSAM-x.pt
+  text_prompt: green stick
+  device: cpu
