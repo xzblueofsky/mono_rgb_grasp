@@ -10,6 +10,6 @@ segmentation:
   # backend=mask_file 时使用
   mask_path: data/input_mask.png
   # backend=fastsam 时使用
-  weights: FastSAM-x.pt
+  weights: models/FastSAM-x.pt
   text_prompt: green stick
   device: cpu

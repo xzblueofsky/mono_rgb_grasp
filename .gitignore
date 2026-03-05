@@ -20,3 +20,6 @@ data/
 configs/camera_intrinsics.json
 configs/plane_model.json
 configs/tag_to_base_se2.json
+
+# Local model assets
+models/

@@ -21,6 +21,7 @@ mono_rgb_grasp/
 ├─ configs/                   # 所有运行/标定配置
 ├─ data/                      # 输出结果
 ├─ docs/                      # 详细说明文档
+├─ models/                    # 本地模型与URDF（FastSAM权重、机械臂URDF）
 ├─ scripts/                   # 一键命令入口（可选）
 ├─ src/mono_rgb_grasp/
 │  ├─ api/                    # 下游正式项目调用 API
@@ -36,7 +37,7 @@ mono_rgb_grasp/
 ## 快速开始
 
 ```bash
-cd /Users/zhaoxin/worksapce/code/sweetRobot/move_by_order/mono_rgb_grasp
+cd /Users/zhaoxin/worksapce/code/sweetRobot/mono_rgb_grasp
 python -m venv .venv
 source .venv/bin/activate
 pip install -e '.[dev]'
@@ -94,8 +95,15 @@ python -m mono_rgb_grasp.cli.run_runtime \
 
 ## API 使用
 
-正式接入可直接调用 [src/mono_rgb_grasp/api/interfaces.py](/Users/zhaoxin/worksapce/code/sweetRobot/move_by_order/mono_rgb_grasp/src/mono_rgb_grasp/api/interfaces.py)。
+正式接入可直接调用 [src/mono_rgb_grasp/api/interfaces.py](/Users/zhaoxin/worksapce/code/sweetRobot/mono_rgb_grasp/src/mono_rgb_grasp/api/interfaces.py)。
 
 ## 详细说明
 
-请看 [docs/STEP_BY_STEP.md](/Users/zhaoxin/worksapce/code/sweetRobot/move_by_order/mono_rgb_grasp/docs/STEP_BY_STEP.md)。
+请看 [docs/STEP_BY_STEP.md](/Users/zhaoxin/worksapce/code/sweetRobot/mono_rgb_grasp/docs/STEP_BY_STEP.md)。
+
+
+## 模型目录约定
+
+- FastSAM 权重默认放在 `models/FastSAM-x.pt`
+- 机械臂 URDF 默认放在 `models/so101_new_calib.urdf`
+- `configs/runtime.yaml` 已按该目录约定配置

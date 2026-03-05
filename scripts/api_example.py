@@ -13,7 +13,7 @@ from mono_rgb_grasp.runtime.pipeline import RuntimePipeline
 
 # 1) 按你的真实 URDF/关节名改这里
 kin = PinocchioKinematics(
-    urdf_path="/Users/zhaoxin/worksapce/code/sweetRobot/Grasp_task/project/apriltag/alohamini_control/so101_new_calib.urdf",
+    urdf_path="/Users/zhaoxin/worksapce/code/sweetRobot/mono_rgb_grasp/models/so101_new_calib.urdf",
     ee_frame="gripper_frame_link",
     joint_names=["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"],
 )

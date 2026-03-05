@@ -8,6 +8,15 @@
 - 桌面平面采样点（相机坐标）
 - tag 平面与 base 平面对应点
 
+
+## 0.5 模型文件放置（新目录约定）
+
+请把以下文件放在项目根目录的 `models/` 下：
+- `models/FastSAM-x.pt`
+- `models/so101_new_calib.urdf`
+
+当前项目默认就是这个约定，文档和示例脚本已对齐。
+
 ## 1. 内参获取（只做一次，换分辨率需重做）
 
 命令：
@@ -64,7 +73,7 @@ python -m mono_rgb_grasp.cli.run_runtime --image /path/to/image.jpg --config con
 ## 4. 对接正式项目（关键接口）
 
 接口入口：
-- [interfaces.py](/Users/zhaoxin/worksapce/code/sweetRobot/move_by_order/mono_rgb_grasp/src/mono_rgb_grasp/api/interfaces.py)
+- [interfaces.py](/Users/zhaoxin/worksapce/code/sweetRobot/mono_rgb_grasp/src/mono_rgb_grasp/api/interfaces.py)
 
 你可以直接调用：
 - `joints_to_end_pose(...)`
