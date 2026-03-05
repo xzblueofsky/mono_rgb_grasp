@@ -4,7 +4,7 @@ tag_to_base_se2_json: configs/tag_to_base_se2.json
 table_z_m: 0.03
 
 segmentation:
-  backend: hsv_range
+  backend: fastsam
   lower_hsv: [35, 60, 60]
   upper_hsv: [90, 255, 255]
   # backend=mask_file 时使用
