@@ -2,8 +2,15 @@ from __future__ import annotations
 
 import numpy as np
 
+from mono_rgb_grasp.config.consistency import (
+    AxisDirectionExpectation,
+    ConsistencyReport,
+    validate_config_consistency,
+)
+from mono_rgb_grasp.robot.controller import LeKiwiMotionController
 from mono_rgb_grasp.robot.kinematics import PinocchioKinematics, Pose6D
 from mono_rgb_grasp.robot.planning import cartesian_to_joint_trajectory
+from mono_rgb_grasp.runtime.execute_motion import MotionResult, MoveToTargetConfig, move_robot_to_detected_target
 from mono_rgb_grasp.runtime.pipeline import RuntimePipeline
 
 
@@ -44,3 +51,37 @@ class GraspInterfaces:
         """(5) 输入图片（内部取目标像素） -> 输出机械臂base坐标。"""
         target, _ = self.runtime.infer_from_image(image_path)
         return target.base_xyz_m
+
+    def validate_runtime_config(
+        self,
+        *,
+        image_shape_hw: tuple[int, int] | None = None,
+        expected_axis_direction: AxisDirectionExpectation | None = None,
+    ) -> ConsistencyReport:
+        """配置一致性校验：分辨率、单位、坐标系方向。"""
+        cfg = self.runtime.mapper.cfg
+        return validate_config_consistency(
+            intrinsics=cfg.intrinsics,
+            plane=cfg.plane,
+            se2_R=cfg.tag_to_base_se2.R,
+            se2_t=cfg.tag_to_base_se2.t,
+            table_z_m=cfg.table_z_m,
+            image_shape_hw=image_shape_hw,
+            expected_axis_direction=expected_axis_direction,
+        )
+
+    def move_arm_to_detected_target(
+        self,
+        *,
+        image_path: str,
+        controller: LeKiwiMotionController | None,
+        config: MoveToTargetConfig,
+    ) -> MotionResult:
+        """完整流程：图像目标检测 -> base坐标 -> 机械臂移动到预抓取/目标点。"""
+        return move_robot_to_detected_target(
+            runtime_pipeline=self.runtime,
+            image_path=image_path,
+            kinematics=self.kinematics,
+            controller=controller,
+            config=config,
+        )

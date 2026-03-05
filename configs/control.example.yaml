@@ -1,0 +1,16 @@
+remote_ip: 172.16.0.14
+robot_id: mono_rgb_grasp
+
+urdf_path: models/so101_new_calib.urdf
+ee_frame: gripper_frame_link
+joint_names: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll]
+
+fps: 30
+lift_mm: 500.0
+
+# motion parameters
+pregrasp_offset_m: 0.08
+tol_m: 0.008
+max_iters: 220
+step_scale: 0.6
+damping: 0.03
